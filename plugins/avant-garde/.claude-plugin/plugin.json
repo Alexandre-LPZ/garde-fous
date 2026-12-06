@@ -1,7 +1,7 @@
 {
   "name": "avant-garde",
-  "version": "0.1.0",
-  "description": "Les fondations avant le code : 6 documents de cadrage, une porte de sécurité en 10 points, STATE.md pour la reprise de session. Version skill pure — les rails mécaniques (hooks) viendront après observation terrain.",
+  "version": "0.2.0",
+  "description": "Les fondations avant le code, en sept marches (setup, brainstorm, spec, plan, scaffold, exécution, vérification) : 6 documents de cadrage pour le logiciel, parcours méthode pour tout autre projet, porte de sécurité en 10 points, STATE.md pour la reprise de session. Version skill pure.",
   "author": {
     "name": "Alexandre Lopez & Claude"
   },

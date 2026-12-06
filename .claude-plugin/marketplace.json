@@ -18,7 +18,7 @@
     {
       "name": "avant-garde",
       "source": "./plugins/avant-garde",
-      "description": "6 documents de fondation + porte de sécurité avant tout code. Version skill pure — les rails mécaniques viendront après le terrain."
+      "description": "Les fondations avant le code, en sept marches : 6 documents + porte de sécurité pour le logiciel, parcours méthode pour tout autre projet. Version skill pure."
     }
   ]
 }

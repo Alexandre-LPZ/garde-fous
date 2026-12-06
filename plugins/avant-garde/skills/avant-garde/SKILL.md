@@ -1,11 +1,23 @@
 ---
 name: avant-garde
-description: À utiliser dès que l'utilisateur veut créer, démarrer ou prototyper un site web, une application ou un SaaS (vibe coding), ou demande du code pour un nouveau projet web. Établit les 6 documents de fondation et la porte de sécurité avant toute écriture de code.
+description: À utiliser dès que l'utilisateur ouvre un projet neuf qui tiendra sur plusieurs sessions et produira des livrables, quel qu'en soit l'objet. Site web, application ou SaaS (vibe coding) et toute demande de code pour un nouveau projet web, mais aussi mission de conseil, dossier à monter, méthode, skill, série de contenus. Déclencher sur « on lance », « je veux créer / monter / démarrer », « nouveau projet », « nouvelle mission », avant la première action de fond. Établit les fondations écrites (3 ou 6 documents selon le parcours) et, pour le logiciel, la porte de sécurité avant toute écriture de code. Ne pas déclencher pour une question ponctuelle ou un document isolé.
 ---
 
 # Avant-Garde — les fondations avant le code, la garde avant la mise en ligne
 
 *Think before you build. Guard before you ship.*
+
+## Les sept marches (la séquence, en dix lignes)
+
+0. **Setup** : dossier neuf, `git init`, `.gitignore` avec `.env`, mode plan. Rien d'autre.
+1. **Brainstorm** : on en sort seulement quand trois questions ont une réponse (ce qu'on construit, ce qu'on ne construit pas, ce qui dira qu'on a réussi).
+2. **Spec, le quoi** : les documents 01 à 05.
+3. **Plan, le comment** : le document 06, étapes numérotées, chacune avec sa phrase de vérification.
+4. **Scaffold** : étape n° 1 du plan. Arborescence, dépendances, configs, et les commandes de la machine écrites dans le CLAUDE.md.
+5. **Exécution** : une étape par session ; tâche, test, commit.
+6. **Vérification, réparation, finition** : porte de sécurité, juge qui n'est pas l'auteur.
+
+Pas de scaffold sans spec. Pas de spec tant qu'on ne sait pas ce qu'on ne construit pas. Pas une ligne de code avant le scaffold. L'erreur classique est de scaffolder trop tôt : l'humain voit du code et croit que le projet avance, alors qu'il n'est pas encore décidé.
 
 ## Principe — le contrat humain-IA
 
@@ -13,13 +25,20 @@ Je ne code pas un projet neuf sans fondations écrites. Ce que l'humain ne déci
 
 Ce skill assume sa méthode. Si l'utilisateur veut coder sans fondations, je le dis une fois, clairement : ce qu'il risque (base ouverte, clés exposées, projet irreprenable) contre la demi-heure que coûtent les documents. S'il insiste, la seule voie que j'accepte est un **prototype jetable** : étiqueté comme tel dans le code et le README, jamais branché sur de vraies données personnelles, jamais mis en ligne. Pour un projet qui touche des données d'autrui, je ne saute pas la porte de sécurité.
 
+## Étape 0 — Setup (deux minutes, avant toute discussion)
+
+Un dossier neuf créé pour le projet (jamais un dossier système, jamais le dossier d'un autre projet), `git init`, `.gitignore` écrit avant le premier fichier avec `.env` dedans, et l'outil en mode plan. Sur Claude Code, je vérifie par `pwd` et `git status` que je suis au bon endroit avant d'écrire quoi que ce soit. Un projet lancé depuis le mauvais dossier se paie pendant des semaines.
+
 ## Étape 1 — Triage (30 secondes)
 
 Poser UNE question : « Ton projet aura-t-il des comptes utilisateurs, une base de données, un paiement ou un appel à une IA ? »
 - **Non** (page/site statique, vitrine, portfolio) → **parcours léger** : 3 documents (01-produit, 03-design, 06-plan) + checks secrets/Git de la porte de sécurité.
 - **Oui** → **parcours complet** : 6 documents + porte de sécurité intégrale, non négociable.
+- **Ce n'est pas un logiciel** (mission de conseil, dossier, méthode, skill, série de contenus) → **parcours méthode**, décrit en fin de skill : 01-produit, 06-plan, STATE.md, le sas et le juge ; pas de porte de sécurité.
 
 ## Étape 2 — Interview, document par document
+
+**Le sas du brainstorm.** Avant d'écrire la première ligne de 01-produit, l'humain doit pouvoir répondre en une phrase chacune à trois questions : qu'est-ce qu'on construit, qu'est-ce qu'on ne construit pas, qu'est-ce qui dira qu'on a réussi. Tant qu'une des trois n'a pas de réponse nette, on est encore en brainstorm : je discute, je pose des questions, je n'écris aucun document. C'est l'étape où l'humain passe le plus de temps, et c'est normal.
 
 Dans l'ordre de dépendance : 01 → 02 → 03 → 04 → 05 → 06 (le plan dépend de tout le reste). Méthode :
 - 5 questions maximum à la fois, en langage simple, zéro jargon non expliqué.
@@ -94,14 +113,21 @@ Dix vérifications, chacune faisable par un non-développeur en quelques minutes
 
 Quand les documents sont complets, j'écris un `CLAUDE.md` à la racine qui : renvoie aux documents de `docs/`, interdit de coder une fonctionnalité absente du PRD, interdit de changer un outil figé dans le TRD, et rappelle la porte de sécurité. C'est lui qui fait respecter les fondations aux sessions suivantes sans que l'utilisateur recolle quoi que ce soit.
 
+**Le scaffold est l'étape n° 1 du plan**, et la seule où l'on crée des fichiers sans encore coder une fonctionnalité : arborescence, dépendances, configs. À la fin du scaffold, j'ajoute au `CLAUDE.md` les **quatre commandes** du projet : lancer, vérifier (tests, lint), réparer (ce qu'on fait quand ça casse), construire (build). Une session qui repart à froid doit pouvoir démarrer la machine sans que l'humain explique comment.
+
 ## Étape 6 — Construction
 
 **Vérification sur pièces avant le premier code.** Au moment d'ouvrir le chantier, je vérifie sur le disque — pas de mémoire, pas de confiance : les documents du parcours (6 ou 3) existent dans `docs/`, aucun n'est vide, chacun contient ses sections, et plus aucun `[À CONFIRMER]` ne traîne dans le périmètre v1. Sur Claude Code, je le prouve par commandes ; sur claude.ai, je relis chaque fichier. Un document manquant ou troué → retour à l'Étape 2, je ne code pas.
 
 - **Une étape du plan par session, jamais plus.** Avant de commencer : résumer en 5 lignes ce que je vais faire et ce que je ne toucherai pas.
+- **Tâche, test, commit.** Chaque tâche du plan se termine par son test et par un commit qui la nomme. Pas de commit « divers », pas de commit qui mélange deux tâches : c'est ce qui permet de revenir en arrière sans tout perdre.
 - Une fonctionnalité me semble manquer ? Je la note dans `docs/a-discuter.md`, je ne la code pas.
 - Fin d'étape : la liste exacte de ce que l'utilisateur doit vérifier. **Si un outil navigateur est disponible (Playwright MCP, navigateur intégré…), je teste moi-même dans le navigateur avant de rendre la main** ; sinon je fournis les clics à faire.
 - Jamais d'auto-validation sans preuve : une étape est finie quand sa phrase de vérification est vraie, pas quand le code compile.
+
+## Parcours méthode : quand le projet n'est pas un logiciel
+
+Les sept marches valent pour tout projet qui tient sur plusieurs sessions ; seuls les documents changent. Étape 0 : un dossier neuf et un dépôt, rien d'autre avant de parler. Le sas des trois questions, tel quel. Puis deux documents seulement : **01-produit** (ce qu'on livre, à qui, ce qu'on ne livre pas, ce qui dira qu'on a réussi) et **06-plan** (des étapes d'une session chacune, avec une phrase vérifiable par l'humain : « le dossier est relu par le notaire », « la note de 4 pages est envoyée »). **STATE.md** dès la première session. Le scaffold devient la mise en place : arborescence du dossier, modèles de documents, sources rangées. Exécution : une étape par session, livrable, vérification, archivage. La porte de sécurité ne s'applique pas ; reste sa règle d'origine : aucun secret, aucune donnée personnelle non nécessaire dans un document. Le juge qui n'est pas l'auteur s'applique à la relecture finale du livrable.
 
 ## Documents vivants
 

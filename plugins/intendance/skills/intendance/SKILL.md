@@ -50,6 +50,9 @@ pas, en proposer une à la fin (étape 6).
 ### 3. Croisement
 Classer chaque outil disponible dans une de ces trois colonnes, avec une raison d'une ligne :
 - **Requis** : la mission ne se fait pas sans (ex. le connecteur du dépôt pour un projet de code).
+  À l'ouverture d'un projet neuf, quel qu'en soit l'objet, le skill de méthode (avant-garde, s'il est
+  chargé) est requis avant tout autre outil : c'est lui qui pose les fondations écrites et le sas de
+  sortie du brainstorm ; les outils viennent après, pour le plan qu'il a produit.
 - **Utile à un moment** : pas maintenant, mais à un tournant prévisible (ex. l'audit de sécurité
   avant la mise en ligne). Dire lequel.
 - **Hors sujet pour ce projet** : chargé, mais sans usage ici. Ne pas le désactiver soi-même ;
